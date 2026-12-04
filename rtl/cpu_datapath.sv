@@ -1,0 +1,102 @@
+module cpu_datapath (
+    input logic clk,
+    input logic rst,
+    input logic [15:0] instruction,
+    output logic pc_load,
+    output logic [7:0] pc_target
+    );
+    
+    // Control Signals
+    logic reg_write;
+    logic mem_write;
+    logic alu_src;
+    logic mem_to_reg;
+    logic branch;
+    logic jump;
+    logic [2:0] alu_control;
+
+    // Register Bank Signals
+    logic [7:0] read_data_a;
+    logic [7:0] read_data_b;
+    logic [7:0] write_data;
+
+    // ALU Signals
+    logic [7:0] alu_operand_b;
+    logic [7:0] alu_result;
+    logic zero;
+
+    // Immediate Signals
+    logic [7:0] immediate;
+
+    // Memory Signals
+    logic [7:0] memory_data;
+
+    // Instruction Decoding Signals
+    logic [3:0] opcode;
+    logic [1:0] write_address;
+    logic [1:0] read_address_a;
+    logic [1:0] read_address_b;
+
+    assign pc_load = jump | (branch & zero);
+    assign pc_target = {2'b00, instruction[5:0]};
+
+    assign opcode = instruction[15:12];
+    assign write_address = instruction[11:10];
+    assign read_address_a = instruction[9:8];
+    assign read_address_b = (opcode == 4'b0111) ?
+                            instruction[11:10] :
+                            instruction[7:6];
+
+
+    control_unit control_unit (
+        .opcode     (opcode),
+        .reg_write  (reg_write),
+        .mem_write  (mem_write),
+        .alu_src    (alu_src),
+        .mem_to_reg (mem_to_reg),
+        .branch     (branch),
+        .jump       (jump),
+        .alu_control(alu_control)
+    );
+    register_bank reg_bank (
+        .clk           (clk),
+        .rst           (rst),
+        .write_enable  (reg_write),
+        .write_address (write_address),
+        .write_data    (write_data),
+        .read_address_a(read_address_a),
+        .read_address_b(read_address_b),
+        .read_data_a   (read_data_a),
+        .read_data_b   (read_data_b)
+    );
+    alu_input_mux alu_in_mux (
+        .register_data(read_data_b),
+        .immediate    (immediate),
+        .alu_src      (alu_src),
+        .alu_input    (alu_operand_b)
+    );
+    immediate_generator im_gen (
+        .instruction(instruction),
+        .immediate  (immediate)
+    );
+    alu alu (
+        .operand1   (read_data_a),
+        .operand2   (alu_operand_b),
+        .alu_control(alu_control),
+        .result     (alu_result),
+        .zero       (zero)
+    );
+    writeback_mux wb_mux (
+        .alu_result (alu_result),
+        .memory_data(memory_data),
+        .mem_to_reg (mem_to_reg),
+        .writeback  (write_data)
+    );
+    data_memory data_mem (
+        .clk       (clk),
+        .mem_write (mem_write),
+        .address   (alu_result),
+        .write_data(read_data_b),
+        .read_data (memory_data)
+    );
+endmodule
