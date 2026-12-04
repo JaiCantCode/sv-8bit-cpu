@@ -18,7 +18,7 @@ module cpu_top_tb8;
         dut.im.memory[2] = {4'b0110, 2'b11, 2'b00, 2'b00, 6'd10}; // 2: LOAD R3, [R0+10]  | R3 = A
         dut.im.memory[3] = {4'b0001, 2'b01, 2'b01, 2'b11, 6'd00}; // 3: ADD R1, R1, R3    | total += A
         dut.im.memory[4] = {4'b0110, 2'b11, 2'b00, 2'b00, 6'd12}; // 4: LOAD R3,  [R0+12] | R3 = 1 (reusing the temp) 
-        dut.im.memory[5] = {4'b0010, 2'b10, 2'b10, 2'b11, 6'd00}; // 5: SUB R2, R2, R3    | counter -= 1 
+        dut.im.memory[5] = {4'b0001, 2'b10, 2'b10, 2'b11, 3'b000, 3'b001}; // 5: SUB R2, R2, R3    | counter -= 1 
         dut.im.memory[6] = {4'b1000, 2'b00, 2'b00, 2'b00, 6'd01}; // 6: JMP 1             | back to the check
         dut.im.memory[7] = {4'b0111, 2'b01, 2'b00, 2'b00, 6'd20}; // 7: STORE R1, [R0+20] | save result 
         dut.im.memory[8] = {4'b1000, 2'b00, 2'b00, 2'b00, 6'd8};  // 8: JMP 8             | halt

@@ -1,5 +1,6 @@
 module control_unit(
     input logic [3:0] opcode,
+    input logic [2:0] funct,
     output logic reg_write,
     output logic mem_write,
     output logic alu_src,
@@ -11,16 +12,11 @@ module control_unit(
 
     typedef enum logic [3:0] {
         NOP = 4'b0000,
-        ADD = 4'b0001,
-        SUB = 4'b0010,
-        AND = 4'b0011,
-        OR = 4'b0100,
-        XOR = 4'b0101,
+        ALU = 4'b0001,
         LOAD = 4'b0110,
         STORE = 4'b0111,
         JMP = 4'b1000,
         BEQ = 4'b1001,
-        NOT = 4'b1010,
         SHL = 4'b1011,
         SHR = 4'b1100,
         ADDI = 4'b1101
@@ -37,25 +33,9 @@ module control_unit(
 
         case (opcode)
             NOP: ;
-            ADD: begin
+            ALU: begin
                 reg_write = 1'b1;
-                alu_control = 3'b000;
-            end
-            SUB: begin
-                reg_write = 1'b1;
-                alu_control = 3'b001;
-            end
-            AND: begin
-                reg_write = 1'b1;
-                alu_control = 3'b010;
-            end
-            OR: begin
-                reg_write = 1'b1;
-                alu_control = 3'b011;
-            end
-            XOR: begin
-                reg_write = 1'b1;
-                alu_control = 3'b100;
+                alu_control = funct;
             end
             LOAD: begin
                 reg_write = 1'b1;
@@ -74,10 +54,6 @@ module control_unit(
             BEQ: begin
                 branch = 1'b1;
                 alu_control = 3'b001;
-            end
-            NOT: begin
-                reg_write = 1'b1;
-                alu_control = 3'b101;
             end
             SHL: begin
                 reg_write = 1'b1;

@@ -5,7 +5,7 @@ module cpu_datapath (
     output logic pc_load,
     output logic [7:0] pc_target
     );
-    
+
     // Control Signals
     logic reg_write;
     logic mem_write;
@@ -33,6 +33,7 @@ module cpu_datapath (
 
     // Instruction Decoding Signals
     logic [3:0] opcode;
+    logic [2:0] funct;
     logic [1:0] write_address;
     logic [1:0] read_address_a;
     logic [1:0] read_address_b;
@@ -41,6 +42,7 @@ module cpu_datapath (
     assign pc_target = {2'b00, instruction[5:0]};
 
     assign opcode = instruction[15:12];
+    assign funct = instruction[2:0];
     assign write_address = instruction[11:10];
     assign read_address_a = instruction[9:8];
     assign read_address_b = (opcode == 4'b0111) ?
@@ -50,6 +52,7 @@ module cpu_datapath (
 
     control_unit control_unit (
         .opcode     (opcode),
+        .funct      (funct),
         .reg_write  (reg_write),
         .mem_write  (mem_write),
         .alu_src    (alu_src),
