@@ -1,0 +1,5 @@
+# Build output from run.sh
+sim/
+
+# Waveform dumps
+*.vcd
