@@ -20,7 +20,7 @@ module cpu_top_tb5;
         // 2: BEQ  R1, R3, 5    | if counter == limit, exit
         dut.im.memory[2] = {4'b1001, 2'b00, 2'b01, 2'b11, 6'd05};
         // 3: ADD R1, R1, R2  | counter += 1
-        dut.im.memory[3] = {4'b0001, 2'b01, 2'b01, 2'b10, 6'd11};
+        dut.im.memory[3] = {4'b0001, 2'b01, 2'b01, 2'b10, 3'b000, 3'b000};
         // 4: JMP 2  | back to check
         dut.im.memory[4] = {4'b1000, 2'b00, 2'b00, 2'b00, 6'd2};
         // 5: STORE R1, [R0+20] | save result
