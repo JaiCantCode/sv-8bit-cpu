@@ -14,6 +14,7 @@ module cpu_datapath (
     logic branch;
     logic jump;
     logic [2:0] alu_control;
+    logic rs2_from_rd;
 
     // Register Bank Signals
     logic [7:0] read_data_a;
@@ -45,7 +46,7 @@ module cpu_datapath (
     assign funct = instruction[2:0];
     assign write_address = instruction[11:10];
     assign read_address_a = instruction[9:8];
-    assign read_address_b = (opcode == 4'b0111) ?
+    assign read_address_b = (rs2_from_rd) ?
                             instruction[11:10] :
                             instruction[7:6];
 
@@ -59,7 +60,8 @@ module cpu_datapath (
         .mem_to_reg (mem_to_reg),
         .branch     (branch),
         .jump       (jump),
-        .alu_control(alu_control)
+        .alu_control(alu_control),
+        .rs2_from_rd(rs2_from_rd)
     );
     register_bank reg_bank (
         .clk           (clk),

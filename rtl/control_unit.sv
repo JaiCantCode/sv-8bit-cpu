@@ -7,7 +7,8 @@ module control_unit(
     output logic mem_to_reg,
     output logic branch,
     output logic jump,
-    output logic [2:0] alu_control
+    output logic [2:0] alu_control,
+    output logic rs2_from_rd
 );
 
     typedef enum logic [3:0] {
@@ -30,6 +31,7 @@ module control_unit(
         branch = 1'b0;
         jump = 1'b0;
         alu_control = 3'b000;
+        rs2_from_rd = 1'b0;
 
         case (opcode)
             NOP: ;
@@ -47,6 +49,7 @@ module control_unit(
                 mem_write = 1'b1;
                 alu_src = 1'b1;
                 alu_control = 3'b000;
+                rs2_from_rd = 1'b1;
             end
             JMP: begin
                 jump = 1'b1;
