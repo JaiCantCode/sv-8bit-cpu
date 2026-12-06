@@ -5,10 +5,11 @@ module control_unit_tb;
     logic reg_write;
     logic mem_write;
     logic alu_src;
-    logic mem_to_reg;
     logic branch;
     logic jump;
     logic [2:0] alu_control;
+    logic [1:0] wb_sel;
+    logic [1:0] imm_sel;
     logic rs2_from_rd;
 
     control_unit dut (
@@ -17,10 +18,11 @@ module control_unit_tb;
         .reg_write (reg_write),
         .mem_write (mem_write),
         .alu_src (alu_src),
-        .mem_to_reg (mem_to_reg),
         .branch (branch),
         .jump (jump),
         .alu_control (alu_control),
+        .wb_sel (wb_sel),
+        .imm_sel (imm_sel),
         .rs2_from_rd (rs2_from_rd)
     );
 
@@ -29,7 +31,7 @@ module control_unit_tb;
         opcode = 4'b0000;
         #1;
         if (reg_write == 1'b0 && mem_write == 1'b0 &&
-            alu_src == 1'b0 && mem_to_reg == 1'b0 &&
+            alu_src == 1'b0 && wb_sel == 2'b00 && imm_sel == 2'b00 &&
             branch == 1'b0 && jump == 1'b0 &&
             alu_control == 3'b000 && rs2_from_rd == 1'b0) begin
             $display("Passed NOP test");
@@ -40,7 +42,7 @@ module control_unit_tb;
         funct = 3'b000;
         #1;
         if (reg_write == 1'b1 && mem_write == 1'b0 &&
-            alu_src == 1'b0 && mem_to_reg == 1'b0 &&
+            alu_src == 1'b0 && wb_sel == 2'b00 && imm_sel == 2'b00 &&
             branch == 1'b0 && jump == 1'b0 &&
             alu_control == 3'b000 && rs2_from_rd == 1'b0) begin
             $display("Passed ADD test");
@@ -51,7 +53,7 @@ module control_unit_tb;
         funct = 3'b001;
         #1;
         if (reg_write == 1'b1 && mem_write == 1'b0 &&
-            alu_src == 1'b0 && mem_to_reg == 1'b0 &&
+            alu_src == 1'b0 && wb_sel == 2'b00 && imm_sel == 2'b00 &&
             branch == 1'b0 && jump == 1'b0 &&
             alu_control == 3'b001 && rs2_from_rd == 1'b0) begin
             $display("Passed SUB test");
@@ -62,7 +64,7 @@ module control_unit_tb;
         funct = 3'b010;
         #1;
         if (reg_write == 1'b1 && mem_write == 1'b0 &&
-            alu_src == 1'b0 && mem_to_reg == 1'b0 &&
+            alu_src == 1'b0 && wb_sel == 2'b00 && imm_sel == 2'b00 &&
             branch == 1'b0 && jump == 1'b0 &&
             alu_control == 3'b010 && rs2_from_rd == 1'b0) begin
             $display("Passed AND test");
@@ -73,7 +75,7 @@ module control_unit_tb;
         funct = 3'b011;
         #1;
         if (reg_write == 1'b1 && mem_write == 1'b0 &&
-            alu_src == 1'b0 && mem_to_reg == 1'b0 &&
+            alu_src == 1'b0 && wb_sel == 2'b00 && imm_sel == 2'b00 &&
             branch == 1'b0 && jump == 1'b0 &&
             alu_control == 3'b011 && rs2_from_rd == 1'b0) begin
             $display("Passed OR test");
@@ -84,7 +86,7 @@ module control_unit_tb;
         funct = 3'b100;
         #1;
         if (reg_write == 1'b1 && mem_write == 1'b0 &&
-            alu_src == 1'b0 && mem_to_reg == 1'b0 &&
+            alu_src == 1'b0 && wb_sel == 2'b00 && imm_sel == 2'b00 &&
             branch == 1'b0 && jump == 1'b0 &&
             alu_control == 3'b100 && rs2_from_rd == 1'b0) begin
             $display("Passed XOR test");
@@ -95,7 +97,7 @@ module control_unit_tb;
         funct = 3'b111;
         #1;
         if (reg_write == 1'b1 && mem_write == 1'b0 &&
-            alu_src == 1'b1 && mem_to_reg == 1'b1 &&
+            alu_src == 1'b1 && wb_sel == 2'b01 && imm_sel == 2'b00 &&
             branch == 1'b0 && jump == 1'b0 &&
             alu_control == 3'b000 && rs2_from_rd == 1'b0) begin
             $display("Passed LOAD test");
@@ -106,7 +108,7 @@ module control_unit_tb;
         funct = 3'b111;
         #1;
         if (reg_write == 1'b0 && mem_write == 1'b1 &&
-            alu_src == 1'b1 && mem_to_reg == 1'b0 &&
+            alu_src == 1'b1 && wb_sel == 2'b00 && imm_sel == 2'b00 &&
             branch == 1'b0 && jump == 1'b0 &&
             alu_control == 3'b000 && rs2_from_rd == 1'b1) begin
             $display("Passed STORE test");
@@ -117,7 +119,7 @@ module control_unit_tb;
         funct = 3'b111;
         #1;
         if (reg_write == 1'b0 && mem_write == 1'b0 &&
-            alu_src == 1'b0 && mem_to_reg == 1'b0 &&
+            alu_src == 1'b0 && wb_sel == 2'b00 && imm_sel == 2'b00 &&
             branch == 1'b0 && jump == 1'b1 &&
             alu_control == 3'b000 && rs2_from_rd == 1'b0) begin
             $display("Passed JMP test");
@@ -128,7 +130,7 @@ module control_unit_tb;
         funct = 3'b111;
         #1;
         if (reg_write == 1'b0 && mem_write == 1'b0 &&
-            alu_src == 1'b0 && mem_to_reg == 1'b0 &&
+            alu_src == 1'b0 && wb_sel == 2'b00 && imm_sel == 2'b00 &&
             branch == 1'b1 && jump == 1'b0 &&
             alu_control == 3'b001 && rs2_from_rd == 1'b0) begin
             $display("Passed BEQ test");
@@ -139,7 +141,7 @@ module control_unit_tb;
         funct = 3'b101;
         #1;
         if (reg_write == 1'b1 && mem_write == 1'b0 &&
-            alu_src == 1'b0 && mem_to_reg == 1'b0 &&
+            alu_src == 1'b0 && wb_sel == 2'b00 && imm_sel == 2'b00 &&
             branch == 1'b0 && jump == 1'b0 &&
             alu_control == 3'b101 && rs2_from_rd == 1'b0) begin
             $display("Passed NOT test");
@@ -150,7 +152,7 @@ module control_unit_tb;
         funct = 3'b111;
         #1;
         if (reg_write == 1'b1 && mem_write == 1'b0 &&
-            alu_src == 1'b1 && mem_to_reg == 1'b0 &&
+            alu_src == 1'b1 && wb_sel == 2'b00 && imm_sel == 2'b00 &&
             branch == 1'b0 && jump == 1'b0 &&
             alu_control == 3'b110 && rs2_from_rd == 1'b0) begin
             $display("Passed SHL test");
@@ -161,7 +163,7 @@ module control_unit_tb;
         funct = 3'b111;
         #1;
         if (reg_write == 1'b1 && mem_write == 1'b0 &&
-            alu_src == 1'b1 && mem_to_reg == 1'b0 &&
+            alu_src == 1'b1 && wb_sel == 2'b00 && imm_sel == 2'b00 &&
             branch == 1'b0 && jump == 1'b0 &&
             alu_control == 3'b111 && rs2_from_rd == 1'b0) begin
             $display("Passed SHR test");
@@ -172,11 +174,22 @@ module control_unit_tb;
         funct = 3'b111;
         #1;
         if (reg_write == 1'b1 && mem_write == 1'b0 &&
-            alu_src == 1'b1 && mem_to_reg == 1'b0 &&
+            alu_src == 1'b1 && wb_sel == 2'b00 && imm_sel == 2'b01 &&
             branch == 1'b0 && jump == 1'b0 &&
             alu_control == 3'b000 && rs2_from_rd == 1'b0) begin
             $display("Passed ADDI test");
         end else $error("Failed ADDI test");
+
+        // LI
+        opcode = 4'b0010;
+        funct = 3'b111;
+        #1;
+        if (reg_write == 1'b1 && mem_write == 1'b0 &&
+            alu_src == 1'b0 && wb_sel == 2'b10 && imm_sel == 2'b10 &&
+            branch == 1'b0 && jump == 1'b0 &&
+            alu_control == 3'b000 && rs2_from_rd == 1'b0) begin
+            $display("Passed LI test");
+        end else $error("Failed LI test");
 
         $finish;
     end

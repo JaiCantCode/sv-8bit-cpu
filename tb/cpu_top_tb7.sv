@@ -14,7 +14,7 @@ module cpu_top_tb7;
         #1;
 
         dut.im.memory[0] = {4'b0110, 2'b10, 2'b00, 2'b00, 6'd10}; // LOAD  R2, [R0+10]
-        dut.im.memory[1] = {4'b1101, 2'b01, 2'b10, 2'b00, 6'd63};  // ADDI  R1, R2, 5
+        dut.im.memory[1] = {4'b1101, 2'b01, 2'b10, 2'b00, 6'd63};  // ADDI  R1, R2, -1
         dut.im.memory[2] = {4'b0111, 2'b01, 2'b00, 2'b00, 6'd20}; // STORE R1, [R0+20]
 
         dut.cpu_dp.data_mem.memory[10] = 250;

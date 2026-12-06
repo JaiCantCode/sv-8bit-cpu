@@ -10,10 +10,11 @@ module cpu_datapath (
     logic reg_write;
     logic mem_write;
     logic alu_src;
-    logic mem_to_reg;
     logic branch;
     logic jump;
     logic [2:0] alu_control;
+    logic [1:0] wb_sel;
+    logic [1:0] imm_sel;
     logic rs2_from_rd;
 
     // Register Bank Signals
@@ -57,10 +58,11 @@ module cpu_datapath (
         .reg_write  (reg_write),
         .mem_write  (mem_write),
         .alu_src    (alu_src),
-        .mem_to_reg (mem_to_reg),
         .branch     (branch),
         .jump       (jump),
         .alu_control(alu_control),
+        .wb_sel     (wb_sel),
+        .imm_sel    (imm_sel),
         .rs2_from_rd(rs2_from_rd)
     );
     register_bank reg_bank (
@@ -82,6 +84,7 @@ module cpu_datapath (
     );
     immediate_generator im_gen (
         .instruction(instruction),
+        .imm_sel    (imm_sel),
         .immediate  (immediate)
     );
     alu alu (
@@ -94,7 +97,9 @@ module cpu_datapath (
     writeback_mux wb_mux (
         .alu_result (alu_result),
         .memory_data(memory_data),
-        .mem_to_reg (mem_to_reg),
+        .wb_sel     (wb_sel),
+        .immediate  (immediate),
+        .pc_plus1   (8'b0),
         .writeback  (write_data)
     );
     data_memory data_mem (

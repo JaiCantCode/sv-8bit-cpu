@@ -4,16 +4,18 @@ module control_unit(
     output logic reg_write,
     output logic mem_write,
     output logic alu_src,
-    output logic mem_to_reg,
     output logic branch,
     output logic jump,
     output logic [2:0] alu_control,
+    output logic [1:0] wb_sel,
+    output logic [1:0] imm_sel,
     output logic rs2_from_rd
 );
 
     typedef enum logic [3:0] {
         NOP = 4'b0000,
         ALU = 4'b0001,
+        LI = 4'b0010,
         LOAD = 4'b0110,
         STORE = 4'b0111,
         JMP = 4'b1000,
@@ -27,10 +29,11 @@ module control_unit(
         reg_write = 1'b0;
         mem_write = 1'b0;
         alu_src = 1'b0;
-        mem_to_reg = 1'b0;
         branch = 1'b0;
         jump = 1'b0;
         alu_control = 3'b000;
+        wb_sel = 2'b00;
+        imm_sel = 2'b00;
         rs2_from_rd = 1'b0;
 
         case (opcode)
@@ -42,7 +45,7 @@ module control_unit(
             LOAD: begin
                 reg_write = 1'b1;
                 alu_src = 1'b1;
-                mem_to_reg = 1'b1;
+                wb_sel = 2'b01;
                 alu_control = 3'b000;
             end
             STORE: begin
@@ -72,6 +75,12 @@ module control_unit(
                 reg_write = 1'b1;
                 alu_control = 3'b000;
                 alu_src = 1'b1;
+                imm_sel = 2'b01;
+            end
+            LI: begin
+                reg_write = 1'b1;
+                wb_sel = 2'b10;
+                imm_sel = 2'b10;
             end
             default: ;
         endcase
