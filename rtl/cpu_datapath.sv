@@ -41,7 +41,7 @@ module cpu_datapath (
     logic [1:0] read_address_b;
 
     assign pc_load = jump | (branch & zero);
-    assign pc_target = {2'b00, instruction[5:0]};
+    assign pc_target = immediate;
 
     assign opcode = instruction[15:12];
     assign funct = instruction[2:0];

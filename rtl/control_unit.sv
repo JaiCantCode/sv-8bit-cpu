@@ -56,10 +56,13 @@ module control_unit(
             end
             JMP: begin
                 jump = 1'b1;
+                imm_sel = 2'b10;
             end
             BEQ: begin
                 branch = 1'b1;
                 alu_control = 3'b001;
+                imm_sel = 2'b10;
+                rs2_from_rd = 1'b1;
             end
             SHL: begin
                 reg_write = 1'b1;

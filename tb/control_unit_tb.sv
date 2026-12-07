@@ -119,7 +119,7 @@ module control_unit_tb;
         funct = 3'b111;
         #1;
         if (reg_write == 1'b0 && mem_write == 1'b0 &&
-            alu_src == 1'b0 && wb_sel == 2'b00 && imm_sel == 2'b00 &&
+            alu_src == 1'b0 && wb_sel == 2'b00 && imm_sel == 2'b10 &&
             branch == 1'b0 && jump == 1'b1 &&
             alu_control == 3'b000 && rs2_from_rd == 1'b0) begin
             $display("Passed JMP test");
@@ -130,9 +130,9 @@ module control_unit_tb;
         funct = 3'b111;
         #1;
         if (reg_write == 1'b0 && mem_write == 1'b0 &&
-            alu_src == 1'b0 && wb_sel == 2'b00 && imm_sel == 2'b00 &&
+            alu_src == 1'b0 && wb_sel == 2'b00 && imm_sel == 2'b10 &&
             branch == 1'b1 && jump == 1'b0 &&
-            alu_control == 3'b001 && rs2_from_rd == 1'b0) begin
+            alu_control == 3'b001 && rs2_from_rd == 1'b1) begin
             $display("Passed BEQ test");
         end else $error("Failed BEQ test");
 

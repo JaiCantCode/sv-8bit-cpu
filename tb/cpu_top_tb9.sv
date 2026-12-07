@@ -23,7 +23,7 @@ module cpu_top_tb9;
         // 7: JMP 7             | halt
         dut.im.memory[0] = {4'b0010, 2'b10, 2'b00, 8'd04};
         dut.im.memory[1] = {4'b0010, 2'b11, 2'b00, 8'd06};
-        dut.im.memory[2] = {4'b1001, 2'b00, 2'b10, 2'b00, 6'd06};
+        dut.im.memory[2] = {4'b1001, 2'b00, 2'b10, 8'd06};
         dut.im.memory[3] = {4'b0001, 2'b01, 2'b01, 2'b11, 6'd00};
         dut.im.memory[4] = {4'b1101, 2'b10, 2'b10, 2'b00, 6'b111111};
         dut.im.memory[5] = {4'b1000, 2'b00, 2'b00, 2'b00, 6'd02};
