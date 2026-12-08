@@ -2,10 +2,11 @@ module cpu_datapath (
     input logic clk,
     input logic rst,
     input logic [15:0] instruction,
+    input logic [7:0] pc,
     output logic pc_load,
     output logic [7:0] pc_target
     );
-
+    
     // Control Signals
     logic reg_write;
     logic mem_write;
@@ -16,6 +17,7 @@ module cpu_datapath (
     logic [1:0] wb_sel;
     logic [1:0] imm_sel;
     logic rs2_from_rd;
+    logic jump_reg;
 
     // Register Bank Signals
     logic [7:0] read_data_a;
@@ -33,6 +35,9 @@ module cpu_datapath (
     // Memory Signals
     logic [7:0] memory_data;
 
+    // PC Signals
+    logic [7:0] pc_plus1;
+
     // Instruction Decoding Signals
     logic [3:0] opcode;
     logic [2:0] funct;
@@ -41,7 +46,8 @@ module cpu_datapath (
     logic [1:0] read_address_b;
 
     assign pc_load = jump | (branch & zero);
-    assign pc_target = immediate;
+    assign pc_target = jump_reg ? read_data_a : immediate;
+    assign pc_plus1 = pc + 8'd1;
 
     assign opcode = instruction[15:12];
     assign funct = instruction[2:0];
@@ -50,7 +56,7 @@ module cpu_datapath (
     assign read_address_b = (rs2_from_rd) ?
                             instruction[11:10] :
                             instruction[7:6];
-
+    
 
     control_unit control_unit (
         .opcode     (opcode),
@@ -63,7 +69,8 @@ module cpu_datapath (
         .alu_control(alu_control),
         .wb_sel     (wb_sel),
         .imm_sel    (imm_sel),
-        .rs2_from_rd(rs2_from_rd)
+        .rs2_from_rd(rs2_from_rd),
+        .jump_reg   (jump_reg)
     );
     register_bank reg_bank (
         .clk           (clk),
@@ -99,7 +106,7 @@ module cpu_datapath (
         .memory_data(memory_data),
         .wb_sel     (wb_sel),
         .immediate  (immediate),
-        .pc_plus1   (8'b0),
+        .pc_plus1   (pc_plus1),
         .writeback  (write_data)
     );
     data_memory data_mem (

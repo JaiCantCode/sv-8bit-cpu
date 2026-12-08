@@ -11,19 +11,21 @@ module control_unit_tb;
     logic [1:0] wb_sel;
     logic [1:0] imm_sel;
     logic rs2_from_rd;
+    logic jump_reg;
 
     control_unit dut (
-        .opcode (opcode),
-        .funct (funct),
-        .reg_write (reg_write),
-        .mem_write (mem_write),
-        .alu_src (alu_src),
-        .branch (branch),
-        .jump (jump),
-        .alu_control (alu_control),
-        .wb_sel (wb_sel),
-        .imm_sel (imm_sel),
-        .rs2_from_rd (rs2_from_rd)
+        .opcode     (opcode),
+        .funct      (funct),
+        .reg_write  (reg_write),
+        .mem_write  (mem_write),
+        .alu_src    (alu_src),
+        .branch     (branch),
+        .jump       (jump),
+        .alu_control(alu_control),
+        .wb_sel     (wb_sel),
+        .imm_sel    (imm_sel),
+        .rs2_from_rd(rs2_from_rd),
+        .jump_reg   (jump_reg)
     );
 
     initial begin
@@ -32,7 +34,7 @@ module control_unit_tb;
         #1;
         if (reg_write == 1'b0 && mem_write == 1'b0 &&
             alu_src == 1'b0 && wb_sel == 2'b00 && imm_sel == 2'b00 &&
-            branch == 1'b0 && jump == 1'b0 &&
+            branch == 1'b0 && jump == 1'b0 && jump_reg == 1'b0 &&
             alu_control == 3'b000 && rs2_from_rd == 1'b0) begin
             $display("Passed NOP test");
         end else $error("Failed NOP test");
@@ -43,7 +45,7 @@ module control_unit_tb;
         #1;
         if (reg_write == 1'b1 && mem_write == 1'b0 &&
             alu_src == 1'b0 && wb_sel == 2'b00 && imm_sel == 2'b00 &&
-            branch == 1'b0 && jump == 1'b0 &&
+            branch == 1'b0 && jump == 1'b0 && jump_reg == 1'b0 &&
             alu_control == 3'b000 && rs2_from_rd == 1'b0) begin
             $display("Passed ADD test");
         end else $error("Failed ADD test");
@@ -54,7 +56,7 @@ module control_unit_tb;
         #1;
         if (reg_write == 1'b1 && mem_write == 1'b0 &&
             alu_src == 1'b0 && wb_sel == 2'b00 && imm_sel == 2'b00 &&
-            branch == 1'b0 && jump == 1'b0 &&
+            branch == 1'b0 && jump == 1'b0 && jump_reg == 1'b0 &&
             alu_control == 3'b001 && rs2_from_rd == 1'b0) begin
             $display("Passed SUB test");
         end else $error("Failed SUB test");
@@ -65,7 +67,7 @@ module control_unit_tb;
         #1;
         if (reg_write == 1'b1 && mem_write == 1'b0 &&
             alu_src == 1'b0 && wb_sel == 2'b00 && imm_sel == 2'b00 &&
-            branch == 1'b0 && jump == 1'b0 &&
+            branch == 1'b0 && jump == 1'b0 && jump_reg == 1'b0 &&
             alu_control == 3'b010 && rs2_from_rd == 1'b0) begin
             $display("Passed AND test");
         end else $error("Failed AND test");
@@ -76,7 +78,7 @@ module control_unit_tb;
         #1;
         if (reg_write == 1'b1 && mem_write == 1'b0 &&
             alu_src == 1'b0 && wb_sel == 2'b00 && imm_sel == 2'b00 &&
-            branch == 1'b0 && jump == 1'b0 &&
+            branch == 1'b0 && jump == 1'b0 && jump_reg == 1'b0 &&
             alu_control == 3'b011 && rs2_from_rd == 1'b0) begin
             $display("Passed OR test");
         end else $error("Failed OR test");
@@ -87,7 +89,7 @@ module control_unit_tb;
         #1;
         if (reg_write == 1'b1 && mem_write == 1'b0 &&
             alu_src == 1'b0 && wb_sel == 2'b00 && imm_sel == 2'b00 &&
-            branch == 1'b0 && jump == 1'b0 &&
+            branch == 1'b0 && jump == 1'b0 && jump_reg == 1'b0 &&
             alu_control == 3'b100 && rs2_from_rd == 1'b0) begin
             $display("Passed XOR test");
         end else $error("Failed XOR test");
@@ -98,7 +100,7 @@ module control_unit_tb;
         #1;
         if (reg_write == 1'b1 && mem_write == 1'b0 &&
             alu_src == 1'b1 && wb_sel == 2'b01 && imm_sel == 2'b00 &&
-            branch == 1'b0 && jump == 1'b0 &&
+            branch == 1'b0 && jump == 1'b0 && jump_reg == 1'b0 &&
             alu_control == 3'b000 && rs2_from_rd == 1'b0) begin
             $display("Passed LOAD test");
         end else $error("Failed LOAD test");
@@ -109,7 +111,7 @@ module control_unit_tb;
         #1;
         if (reg_write == 1'b0 && mem_write == 1'b1 &&
             alu_src == 1'b1 && wb_sel == 2'b00 && imm_sel == 2'b00 &&
-            branch == 1'b0 && jump == 1'b0 &&
+            branch == 1'b0 && jump == 1'b0 && jump_reg == 1'b0 &&
             alu_control == 3'b000 && rs2_from_rd == 1'b1) begin
             $display("Passed STORE test");
         end else $error("Failed STORE test");
@@ -120,7 +122,7 @@ module control_unit_tb;
         #1;
         if (reg_write == 1'b0 && mem_write == 1'b0 &&
             alu_src == 1'b0 && wb_sel == 2'b00 && imm_sel == 2'b10 &&
-            branch == 1'b0 && jump == 1'b1 &&
+            branch == 1'b0 && jump == 1'b1 && jump_reg == 1'b0 &&
             alu_control == 3'b000 && rs2_from_rd == 1'b0) begin
             $display("Passed JMP test");
         end else $error("Failed JMP test");
@@ -131,7 +133,7 @@ module control_unit_tb;
         #1;
         if (reg_write == 1'b0 && mem_write == 1'b0 &&
             alu_src == 1'b0 && wb_sel == 2'b00 && imm_sel == 2'b10 &&
-            branch == 1'b1 && jump == 1'b0 &&
+            branch == 1'b1 && jump == 1'b0 && jump_reg == 1'b0 &&
             alu_control == 3'b001 && rs2_from_rd == 1'b1) begin
             $display("Passed BEQ test");
         end else $error("Failed BEQ test");
@@ -142,7 +144,7 @@ module control_unit_tb;
         #1;
         if (reg_write == 1'b1 && mem_write == 1'b0 &&
             alu_src == 1'b0 && wb_sel == 2'b00 && imm_sel == 2'b00 &&
-            branch == 1'b0 && jump == 1'b0 &&
+            branch == 1'b0 && jump == 1'b0 && jump_reg == 1'b0 &&
             alu_control == 3'b101 && rs2_from_rd == 1'b0) begin
             $display("Passed NOT test");
         end else $error("Failed NOT test");
@@ -153,7 +155,7 @@ module control_unit_tb;
         #1;
         if (reg_write == 1'b1 && mem_write == 1'b0 &&
             alu_src == 1'b1 && wb_sel == 2'b00 && imm_sel == 2'b00 &&
-            branch == 1'b0 && jump == 1'b0 &&
+            branch == 1'b0 && jump == 1'b0 && jump_reg == 1'b0 &&
             alu_control == 3'b110 && rs2_from_rd == 1'b0) begin
             $display("Passed SHL test");
         end else $error("Failed SHL test");
@@ -164,7 +166,7 @@ module control_unit_tb;
         #1;
         if (reg_write == 1'b1 && mem_write == 1'b0 &&
             alu_src == 1'b1 && wb_sel == 2'b00 && imm_sel == 2'b00 &&
-            branch == 1'b0 && jump == 1'b0 &&
+            branch == 1'b0 && jump == 1'b0 && jump_reg == 1'b0 &&
             alu_control == 3'b111 && rs2_from_rd == 1'b0) begin
             $display("Passed SHR test");
         end else $error("Failed SHR test");
@@ -175,7 +177,7 @@ module control_unit_tb;
         #1;
         if (reg_write == 1'b1 && mem_write == 1'b0 &&
             alu_src == 1'b1 && wb_sel == 2'b00 && imm_sel == 2'b01 &&
-            branch == 1'b0 && jump == 1'b0 &&
+            branch == 1'b0 && jump == 1'b0 && jump_reg == 1'b0 &&
             alu_control == 3'b000 && rs2_from_rd == 1'b0) begin
             $display("Passed ADDI test");
         end else $error("Failed ADDI test");
@@ -186,10 +188,33 @@ module control_unit_tb;
         #1;
         if (reg_write == 1'b1 && mem_write == 1'b0 &&
             alu_src == 1'b0 && wb_sel == 2'b10 && imm_sel == 2'b10 &&
-            branch == 1'b0 && jump == 1'b0 &&
+            branch == 1'b0 && jump == 1'b0 && jump_reg == 1'b0 &&
             alu_control == 3'b000 && rs2_from_rd == 1'b0) begin
             $display("Passed LI test");
         end else $error("Failed LI test");
+
+        // JAL
+        opcode = 4'b0011;
+        funct = 3'b111;
+        #1;
+        if (reg_write == 1'b1 && mem_write == 1'b0 &&
+            alu_src == 1'b0 && wb_sel == 2'b11 && imm_sel == 2'b10 &&
+            branch == 1'b0 && jump == 1'b1 && jump_reg == 1'b0 &&
+            alu_control == 3'b000 && rs2_from_rd == 1'b0) begin
+            $display("Passed JAL test");
+        end else $error("Failed JAL test");
+        
+        // JR
+        opcode = 4'b0100;
+        funct = 3'b111;
+        #1;
+        if (reg_write == 1'b0 && mem_write == 1'b0 &&
+            alu_src == 1'b0 && wb_sel == 2'b00 && imm_sel == 2'b00 &&
+            branch == 1'b0 && jump == 1'b1 && jump_reg == 1'b1 &&
+            alu_control == 3'b000 && rs2_from_rd == 1'b0) begin
+            $display("Passed JR test");
+        end else $error("Failed JR test");
+        
 
         $finish;
     end

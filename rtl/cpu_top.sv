@@ -26,7 +26,8 @@ cpu_datapath cpu_dp (
     .rst        (rst),
     .instruction(instruction),
     .pc_load    (pc_load),
-    .pc_target  (pc_target)
+    .pc_target  (pc_target),
+    .pc         (address)
 );
 
 endmodule
