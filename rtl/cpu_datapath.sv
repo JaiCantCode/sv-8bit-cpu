@@ -11,13 +11,15 @@ module cpu_datapath (
     logic reg_write;
     logic mem_write;
     logic alu_src;
-    logic branch;
+    logic [1:0] branch_type;
     logic jump;
     logic [2:0] alu_control;
     logic [1:0] wb_sel;
     logic [1:0] imm_sel;
     logic rs2_from_rd;
     logic jump_reg;
+    
+    logic branch_taken;
 
     // Register Bank Signals
     logic [7:0] read_data_a;
@@ -28,6 +30,7 @@ module cpu_datapath (
     logic [7:0] alu_operand_b;
     logic [7:0] alu_result;
     logic zero;
+    logic lt;
 
     // Immediate Signals
     logic [7:0] immediate;
@@ -45,9 +48,6 @@ module cpu_datapath (
     logic [1:0] read_address_a;
     logic [1:0] read_address_b;
 
-    assign pc_load = jump | (branch & zero);
-    assign pc_target = jump_reg ? read_data_a : immediate;
-    assign pc_plus1 = pc + 8'd1;
 
     assign opcode = instruction[15:12];
     assign funct = instruction[2:0];
@@ -56,7 +56,18 @@ module cpu_datapath (
     assign read_address_b = (rs2_from_rd) ?
                             instruction[11:10] :
                             instruction[7:6];
-    
+    always_comb begin
+        case (branch_type)
+            2'b00: branch_taken = 1'b0;
+            2'b01: branch_taken = zero;
+            2'b10: branch_taken = ~zero;
+            2'b11: branch_taken = lt;
+            default: branch_taken = 1'b0;
+        endcase
+    end
+    assign pc_load = jump | branch_taken;
+    assign pc_target = jump_reg ? read_data_a : immediate;
+    assign pc_plus1 = pc + 8'd1;
 
     control_unit control_unit (
         .opcode     (opcode),
@@ -64,7 +75,7 @@ module cpu_datapath (
         .reg_write  (reg_write),
         .mem_write  (mem_write),
         .alu_src    (alu_src),
-        .branch     (branch),
+        .branch_type(branch_type),
         .jump       (jump),
         .alu_control(alu_control),
         .wb_sel     (wb_sel),
@@ -99,7 +110,8 @@ module cpu_datapath (
         .operand2   (alu_operand_b),
         .alu_control(alu_control),
         .result     (alu_result),
-        .zero       (zero)
+        .zero       (zero),
+        .lt         (lt)
     );
     writeback_mux wb_mux (
         .alu_result (alu_result),

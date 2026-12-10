@@ -44,7 +44,7 @@ module cpu_top_tb10;
     always @(negedge clk) begin
     $display("t=%0t | pc=%d | instr=%h | branch=%b | zero=%b | pc_load=%b | A=%d | B=%d",
         $time, dut.address, dut.instruction,
-        dut.cpu_dp.branch, dut.cpu_dp.zero, dut.pc_load,
+        dut.cpu_dp.branch_type, dut.cpu_dp.zero, dut.pc_load,
         dut.cpu_dp.read_data_a, dut.cpu_dp.read_data_b);
     end
 endmodule

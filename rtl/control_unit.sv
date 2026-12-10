@@ -4,7 +4,7 @@ module control_unit(
     output logic reg_write,
     output logic mem_write,
     output logic alu_src,
-    output logic branch,
+    output logic [1:0] branch_type,
     output logic jump,
     output logic [2:0] alu_control,
     output logic [1:0] wb_sel,
@@ -14,18 +14,22 @@ module control_unit(
 );
 
     typedef enum logic [3:0] {
-        NOP = 4'b0000,
-        ALU = 4'b0001,
-        LI = 4'b0010,
-        JAL = 4'b0011,
-        JR = 4'b0100,
-        LOAD = 4'b0110,
-        STORE = 4'b0111,
-        JMP = 4'b1000,
-        BEQ = 4'b1001,
-        SHL = 4'b1011,
-        SHR = 4'b1100,
-        ADDI = 4'b1101
+        NOP     = 4'b0000,
+        ALU     = 4'b0001,
+        LI      = 4'b0010,
+        JAL     = 4'b0011,
+        JR      = 4'b0100,
+        BNE     = 4'b0101,
+        LOAD    = 4'b0110,
+        STORE   = 4'b0111,
+        JMP     = 4'b1000,
+        BEQ     = 4'b1001,
+        BLT     = 4'b1010,
+        SHL     = 4'b1011,
+        SHR     = 4'b1100,
+        ADDI    = 4'b1101,
+        OUT     = 4'b1110,
+        HALT    = 4'b1111
     } op_t; 
     op_t op;
 
@@ -35,7 +39,7 @@ module control_unit(
         reg_write = 1'b0;
         mem_write = 1'b0;
         alu_src = 1'b0;
-        branch = 1'b0;
+        branch_type = 2'b00;
         jump = 1'b0;
         alu_control = 3'b000;
         wb_sel = 2'b00;
@@ -66,7 +70,7 @@ module control_unit(
                 imm_sel = 2'b10;
             end
             BEQ: begin
-                branch = 1'b1;
+                branch_type = 2'b01;
                 alu_control = 3'b001;
                 imm_sel = 2'b10;
                 rs2_from_rd = 1'b1;
@@ -101,6 +105,24 @@ module control_unit(
             JR: begin
                 jump = 1;
                 jump_reg = 1;
+            end
+            BNE: begin
+                branch_type = 2'b10;
+                alu_control = 3'b001;
+                imm_sel = 2'b10;
+                rs2_from_rd = 1'b1;
+            end
+            BLT: begin
+                branch_type = 2'b11;
+                alu_control = 3'b001;
+                imm_sel = 2'b10;
+                rs2_from_rd = 1'b1;
+            end
+            OUT: begin
+
+            end
+            HALT: begin
+            
             end
             default: ;
         endcase

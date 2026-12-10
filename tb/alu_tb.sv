@@ -5,13 +5,15 @@ logic [7:0] operand2;
 logic [2:0] alu_control;
 logic [7:0] result;
 logic zero;
+logic lt;
 
 alu dut (
     .operand1(operand1),
     .operand2(operand2),
     .alu_control(alu_control),
     .result(result),
-    .zero(zero)
+    .zero(zero),
+    .lt(lt)
 );
 
 
@@ -138,6 +140,37 @@ initial begin
         operand2,
         result,
         zero
+    );
+
+    #1;
+    operand1 = 200;
+    operand2 = 10;
+    alu_control = 3'b001;
+    #1;
+    $display("| o1: %d | op2: %d | lt: %b |",
+        operand1,
+        operand2,
+        lt
+    );
+    #1;
+    operand1 = 10;
+    operand2 = 200;
+    alu_control = 3'b001;
+    #1;
+    $display("| o1: %d | op2: %d | lt: %b |",
+        operand1,
+        operand2,
+        lt
+    );
+    #1;
+    operand1 = 5;
+    operand2 = 5;
+    alu_control = 3'b001;
+    #1;
+    $display("| o1: %d | op2: %d | lt: %b |",
+        operand1,
+        operand2,
+        lt
     );
 
     $finish;

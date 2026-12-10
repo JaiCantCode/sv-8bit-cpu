@@ -3,7 +3,8 @@ module alu (
     input logic [7:0] operand2,
     input logic [2:0] alu_control,
     output logic [7:0] result,
-    output logic zero
+    output logic zero,
+    output logic lt
 );
 
 typedef enum logic [2:0] {
@@ -17,12 +18,15 @@ typedef enum logic [2:0] {
     SHIFT_R = 3'b111
 } alu_op_t;
 
-
+alu_op_t op;
+assign lt = operand1 < operand2;
 
 always_comb begin
     result = 8'd0;
     zero = 1'b0;
-    case (alu_control)
+    op = alu_op_t'(alu_control);
+    
+    case (op)
         ADD: result = operand1 + operand2;
         SUB: result = operand1 - operand2;
         AND: result = operand1 & operand2;
