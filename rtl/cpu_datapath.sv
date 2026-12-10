@@ -4,8 +4,11 @@ module cpu_datapath (
     input logic [15:0] instruction,
     input logic [7:0] pc,
     output logic pc_load,
-    output logic [7:0] pc_target
-    );
+    output logic [7:0] pc_target,
+    output logic halt,
+    output logic out_valid,
+    output logic [7:0] out_data
+    );  
     
     // Control Signals
     logic reg_write;
@@ -18,6 +21,7 @@ module cpu_datapath (
     logic [1:0] imm_sel;
     logic rs2_from_rd;
     logic jump_reg;
+    logic out_en;
     
     logic branch_taken;
 
@@ -81,7 +85,9 @@ module cpu_datapath (
         .wb_sel     (wb_sel),
         .imm_sel    (imm_sel),
         .rs2_from_rd(rs2_from_rd),
-        .jump_reg   (jump_reg)
+        .jump_reg   (jump_reg),
+        .halt       (halt),
+        .out_en     (out_en)
     );
     register_bank reg_bank (
         .clk           (clk),
@@ -128,4 +134,16 @@ module cpu_datapath (
         .write_data(read_data_b),
         .read_data (memory_data)
     );
+
+    always_ff @(posedge clk or negedge rst) begin
+        if (!rst) begin
+            out_valid <= 1'b0;
+            out_data <= 8'd0;
+        end else if (out_en) begin
+            out_valid <= 1'b1;
+            out_data <= read_data_a;
+        end else begin
+            out_valid <= 1'b0;
+        end
+    end
 endmodule

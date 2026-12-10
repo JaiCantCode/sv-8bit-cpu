@@ -10,7 +10,9 @@ module control_unit(
     output logic [1:0] wb_sel,
     output logic [1:0] imm_sel,
     output logic rs2_from_rd,
-    output logic jump_reg
+    output logic jump_reg,
+    output logic halt,
+    output logic out_en
 );
 
     typedef enum logic [3:0] {
@@ -46,6 +48,8 @@ module control_unit(
         imm_sel = 2'b00;
         rs2_from_rd = 1'b0;
         jump_reg = 1'b0;
+        halt = 1'b0;
+        out_en = 1'b0;
 
         case (op)
             NOP: ;
@@ -119,10 +123,10 @@ module control_unit(
                 rs2_from_rd = 1'b1;
             end
             OUT: begin
-
+                out_en = 1'b1;
             end
             HALT: begin
-            
+                halt =  1'b1;
             end
             default: ;
         endcase
