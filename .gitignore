@@ -3,3 +3,7 @@ sim/
 
 # Waveform dumps
 *.vcd
+
+# Python cache (created when py script runs your script)
+__pycache__/
+*.pyc
